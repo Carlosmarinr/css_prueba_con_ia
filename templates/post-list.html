@@ -1,14 +1,25 @@
- <!--  Recorrer la lista de publicaciones  -->
 {% extends '_base.html' %}
 
 {% block content %}
-    {% for post in blog_list %}
-        <ul>
-            <li>
-                <a href="{% url 'post-detail' post.pk %}"><h2>{{ post.title }}</h2></a>
-                <p><strong>Author:</strong> {{ post.author }}</p>
-                <p><strong>Created at:</strong> {{ post.created_at }}</p>
-            </li>
-        </ul>
-    {% endfor %}
+    <section class="card">
+        <h2>Publicaciones recientes</h2>
+        <p class="section-intro">Descubre nuevas historias y reflexiones publicadas recientemente.</p>
+        <div class="post-grid">
+            {% for post in blog_list %}
+                <article class="post-card">
+                    <a href="{% url 'post-detail' post.pk %}"><h2>{{ post.title }}</h2></a>
+                    <div class="post-meta">
+                        <span>✍️ {{ post.author }}</span>
+                        <span>🗓️ {{ post.created_at }}</span>
+                    </div>
+                    <p class="post-excerpt">Lee la publicación completa y explora el contenido compartido por su autor.</p>
+                    <div class="button-group">
+                        <a class="btn btn-primary" href="{% url 'post-detail' post.pk %}">Leer más</a>
+                    </div>
+                </article>
+            {% empty %}
+                <p class="section-intro">Aún no hay publicaciones disponibles.</p>
+            {% endfor %}
+        </div>
+    </section>
 {% endblock content %}

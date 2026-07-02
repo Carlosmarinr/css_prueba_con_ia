@@ -1,10 +1,13 @@
 {% extends "_base.html" %}
 
 {% block content %}
-  <h2>Crear nueva publicación</h2>
-  <form method="post">
-    {% csrf_token %}
-    {{form.as_p}}
-    <button type="submit">Crear</button>
-  </form>
+  <section class="auth-card">
+    <h2>Crear nueva publicación</h2>
+    <p class="section-intro">Escribe una nueva entrada para compartir tu historia con el mundo.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Crear</button>
+    </form>
+  </section>
 {% endblock %}

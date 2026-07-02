@@ -1,12 +1,18 @@
 {% extends '_base.html' %}
 
 {% block content %}
-    <h2>{{ blog.title }}</h2>
-    <p><strong>Author:</strong> {{ blog.author }}</p>
-    <p><strong>Created at:</strong> {{ blog.created_at }}</p>
-    <div>
-        {{ blog.content }}
-    </div>
-    <a href="{% url 'post-update' blog.pk %}">Editar Publicación</a>
-    <a href="{% url 'post-delete' blog.pk %}">Eliminar Publicación</a>
+    <article class="post-article">
+        <h2>{{ blog.title }}</h2>
+        <div class="post-meta">
+            <span>✍️ {{ blog.author }}</span>
+            <span>🗓️ {{ blog.created_at }}</span>
+        </div>
+        <div class="post-content">
+            {{ blog.content }}
+        </div>
+        <div class="button-group">
+            <a class="btn btn-secondary" href="{% url 'post-update' blog.pk %}">Editar Publicación</a>
+            <a class="btn btn-danger" href="{% url 'post-delete' blog.pk %}">Eliminar Publicación</a>
+        </div>
+    </article>
 {% endblock %}

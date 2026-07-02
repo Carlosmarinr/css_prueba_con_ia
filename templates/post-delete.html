@@ -1,11 +1,15 @@
 {% extends "_base.html" %}
 
 {% block content %}
-    <h2>Eliminar Publicación</h2>
-    <p>¿Estás seguro de que deseas eliminar esta publicación "{{ blog.title }}"?</p>
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit">Sí, eliminar</button>
-        <a href="{% url 'post-detail' blog.pk %}">No, volver</a>
-    </form>
+    <section class="auth-card">
+        <h2>Eliminar Publicación</h2>
+        <p class="section-intro">¿Estás seguro de que deseas eliminar esta publicación "{{ blog.title }}"?</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="button-group">
+                <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+                <a class="btn btn-secondary" href="{% url 'post-detail' blog.pk %}">No, volver</a>
+            </div>
+        </form>
+    </section>
 {% endblock %}
